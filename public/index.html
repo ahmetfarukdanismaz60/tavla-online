@@ -21,20 +21,20 @@
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:6px}
   .dw{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
   .sh{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:22%;background:radial-gradient(circle at center,rgba(0,0,0,.75) 52%,rgba(0,0,0,0) 76%)}
-  .face{position:absolute;inset:22%;border-radius:20%;background:radial-gradient(125% 125% at 28% 22%,#ffffff 0%,#fbfbfa 50%,#e9e9e5 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5%;backface-visibility:hidden;
+  .face{position:absolute;inset:8%;border-radius:20%;background:radial-gradient(125% 125% at 28% 22%,#ffffff 0%,#fbfbfa 50%,#e9e9e5 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5%;backface-visibility:hidden;
    box-shadow:inset 0 calc(var(--s)*.03) calc(var(--s)*.05) rgba(255,255,255,.95),inset 0 calc(var(--s)*-.05) calc(var(--s)*.09) rgba(120,120,112,.25)}
   .face::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.07) 100%)}
   .face i{display:block;margin:12%;border-radius:50%}
   .face i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c 0%,#0a0a0a 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.02) calc(var(--s)*.03) #000,0 calc(var(--s)*.012) 0 rgba(255,255,255,.9)}
   .face i.p.one{margin:2%}
-  .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.56);height:calc(var(--s)*.311);margin:calc(var(--s)*-.1555) 0 0 calc(var(--s)*-.28);background:linear-gradient(180deg,#ffffff,#f3f3f0 55%,#dcdcd6);backface-visibility:hidden}
-  .core{position:absolute;inset:22%;background:linear-gradient(145deg,#f6f6f3,#dedeD9)}
-  .c1{transform:translateZ(calc(var(--s)*.43))}
-  .c6{transform:rotateY(180deg) translateZ(calc(var(--s)*.43))}
-  .c2{transform:rotateY(90deg) translateZ(calc(var(--s)*.43))}
-  .c5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.43))}
-  .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.43))}
-  .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.43))}
+  .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.84);height:calc(var(--s)*.113);margin:calc(var(--s)*-.0565) 0 0 calc(var(--s)*-.42);background:linear-gradient(180deg,#ffffff,#f3f3f0 55%,#dcdcd6);backface-visibility:hidden}
+  .core{position:absolute;inset:8%;background:linear-gradient(145deg,#f6f6f3,#dedeD9)}
+  .c1{transform:translateZ(calc(var(--s)*.46))}
+  .c6{transform:rotateY(180deg) translateZ(calc(var(--s)*.46))}
+  .c2{transform:rotateY(90deg) translateZ(calc(var(--s)*.46))}
+  .c5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.46))}
+  .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.46))}
+  .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.46))}
   .chip i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c,#000);box-shadow:inset 0 1px 2px #000,0 1px 0 #fffc}
   .chip i.p.one{background:radial-gradient(circle at 40% 34%,#3c3c3c,#000)}
   .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.72);height:calc(var(--s)*.2);margin:calc(var(--s)*-.1) 0 0 calc(var(--s)*-.36);background:linear-gradient(180deg,#fbf4e2,#e4d8bb 55%,#cdbf9c);backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
@@ -407,7 +407,7 @@ function makeFlat(v){const r=document.createElement('div');r.className='dflat';r
 function makeDie(){
  const dw=document.createElement('div');dw.className='dw';
  for(const n of [1,6,2,5,3,4]){const c=document.createElement('div');c.className='core c'+n;dw.appendChild(c)}
- const C='calc(var(--s)*.39)',ed=(t)=>{const e=document.createElement('div');e.className='edge';e.style.transform=t;dw.appendChild(e)};
+ const C='calc(var(--s)*.46)',ed=(t)=>{const e=document.createElement('div');e.className='edge';e.style.transform=t;dw.appendChild(e)};
  for(const sx of[-1,1])for(const sy of[-1,1]){
   ed('translate3d(calc('+sx+'*'+C+'),calc('+sy+'*'+C+'),0) rotateZ('+Math.round(Math.atan2(sy,sx)*180/Math.PI)+'deg) rotateY(90deg)');
   ed('translate3d(0,calc('+sx+'*'+C+'),calc('+sy+'*'+C+')) rotateX('+Math.round(Math.atan2(-sx,sy)*180/Math.PI)+'deg)');
@@ -424,8 +424,7 @@ const tf=(x,y,z,rz,fx,fy,tx,ty)=>'translate3d('+x+'px,'+y+'px,'+(z+SZ/2)+'px) ro
 const shf=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+(1/sc)+')';
 function poseDie(o,W){
  const S=W*DS,q=o.pose;
- if(o.dflat)o.dflat.style.transform='translate3d('+q.x*W+'px,'+q.y*W+'px,'+SZ+'px) rotateZ('+q.rz+'deg)';
- else o.el.style.transform=tf(q.x*W,q.y*W,0,q.rz,q.fx,q.fy,RX,RY);
+ o.el.style.transform=tf(q.x*W,q.y*W,0,q.rz,q.fx,q.fy,RX,RY);
  o.sh.style.transform=shf(q.x*W+S*.07,q.y*W+S*.09,1);
 }
 addEventListener('resize',()=>{const W=sizeLayer();LD.forEach(o=>poseDie(o,W))});
@@ -434,7 +433,7 @@ function animateDice(vals,p,owners){
  const W=sizeLayer(),H=layer.clientHeight||W*.657,S=W*DS,n=vals.length,lerp=(a,b,t)=>a+(b-a)*t;
  const DUR=1350,anims=[];
  vals.forEach((v,i)=>{
-  const el=makeFlat(1+Math.floor(Math.random()*6)),sh=document.createElement('div');sh.className='sh';
+  const el=makeDie(),sh=document.createElement('div');sh.className='sh';
   layer.appendChild(sh);layer.appendChild(el);
   const [fx,fy]=FACE[v];
   const ow=owners?owners[i]:p;
@@ -444,12 +443,12 @@ function animateDice(vals,p,owners){
   const rz=(Math.random()-.5)*36;
   const x0=(ow===0?-1:1)*W*(.30+Math.random()*.1),y0=(ow===0?1:-1)*H*(.36+Math.random()*.08);
   const ex=[0,1].map(()=>360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?-1:1));
-  const o={el,sh,v,dflat:el,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
+  const o={el,sh,v,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
+  const TX=[56,-44,32,-18,8,0],TY=[-48,40,-28,14,-6,0],sg=Math.random()<.5?-1:1;
   const K=[[0,0,1],[.35,.55,1.5],[.6,.85,1],[.78,.95,1.18],[.92,1,1],[1,1,1]];
-  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:'translate3d('+lerp(x0,x1,pt)+'px,'+lerp(y0,y1,pt)+'px,'+(SZ+(sc-1)*S*3)+'px) rotateZ('+(rz+(1-f)*160)+'deg) rotateX('+(-20*(1-f))+'deg) rotateY('+(-16*(1-f))+'deg) rotateX('+(ex[0]*(1-f))+'deg) rotateY('+(ex[1]*(1-f))+'deg)'}));
+  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:tf(lerp(x0,x1,pt),lerp(y0,y1,pt),(sc-1)*S*3,rz+(1-f)*160,fx+ex[0]*(1-f),fy+ex[1]*(1-f),RX-20*(1-f),RY-16*(1-f))}));
   const sf=K.map(([f,pt,sc],j)=>({offset:f,easing:fr[j].easing,transform:shf(lerp(x0,x1,pt)+S*.07+(sc-1)*S*.5,lerp(y0,y1,pt)+S*.09+(sc-1)*S*.9,sc),opacity:Math.min(1,.9/sc)}));
   const opt={duration:DUR,delay:i*110,fill:'backwards'};
-  {let c=0;const iv=setInterval(()=>{c++;if(c*85>DUR*.78+i*110){clearInterval(iv);el.innerHTML=pipsHTML(v);return}el.innerHTML=pipsHTML(1+Math.floor(Math.random()*6))},85)}
   anims.push(el.animate(fr,opt).finished.catch(()=>{}));
   sh.animate(sf,opt);
   [[.6,.5],[.78,.3],[.92,.2]].forEach(([f,vol])=>setTimeout(()=>clack(vol),i*110+DUR*f));
