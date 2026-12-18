@@ -17,7 +17,7 @@
   .bs.r{left:100%;top:0;bottom:0;width:30px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#7a4d2a,#24130a)}
   svg{width:100%;height:auto;display:block;border-radius:6px;touch-action:manipulation;box-shadow:0 18px 40px #000c,0 0 0 2px #1a0d05}
   #diceLayer{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;--s:60px}
-  #diceLayer.fade .face,#diceLayer.fade .dflat,#diceLayer.fade .core,#diceLayer.fade .edge,#diceLayer.fade .sh{opacity:0;transition:opacity .35s ease .4s}
+  #diceLayer.fade .face,#diceLayer.fade .dflat,#diceLayer.fade .slab,#diceLayer.fade .core,#diceLayer.fade .edge,#diceLayer.fade .sh{opacity:0;transition:opacity .35s ease .4s}
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:6px}
   .dw{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
   .sh{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:22%;background:radial-gradient(circle at center,rgba(0,0,0,.75) 52%,rgba(0,0,0,0) 76%)}
@@ -52,12 +52,15 @@
   .dflat i{display:block;margin:12%;border-radius:50%}
   .dflat i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c 0%,#0a0a0a 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.02) calc(var(--s)*.03) #000,0 calc(var(--s)*.012) 0 rgba(255,255,255,.9)}
   .dflat i.p.one{margin:2%}
-  .f1{transform:translateZ(calc(var(--s)/2))}
-  .f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-  .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-  .f5{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-  .f3{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-  .f4{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+  .slab{position:absolute}
+  .face{background:none!important;box-shadow:none!important;border-radius:0!important;inset:20%}
+  .face::after{display:none!important}
+  .f1{transform:translateZ(calc(var(--s)*.489))}
+  .f6{transform:rotateY(180deg) translateZ(calc(var(--s)*.489))}
+  .f2{transform:rotateY(90deg) translateZ(calc(var(--s)*.489))}
+  .f5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.489))}
+  .f3{transform:rotateX(90deg) translateZ(calc(var(--s)*.489))}
+  .f4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.489))}
   #panel{width:100%;max-width:760px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
   .pc{display:flex;align-items:center;gap:10px;background:#ffffff14;border-radius:14px;padding:8px 12px;transition:.25s;min-width:0}
   .pc.active{background:#ffd54a26;box-shadow:0 0 0 2px #ffd54a,0 0 20px #ffd54a66}
@@ -406,12 +409,13 @@ function pipsHTML(v){let h='';for(let k=1;k<=9;k++)h+='<i'+(PIPS[v].includes(k)?
 function makeFlat(v){const r=document.createElement('div');r.className='dflat';r.innerHTML=pipsHTML(v);return r}
 function makeDie(){
  const dw=document.createElement('div');dw.className='dw';
- for(const n of [1,6,2,5,3,4]){const c=document.createElement('div');c.className='core c'+n;dw.appendChild(c)}
- const C='calc(var(--s)*.46)',ed=(t)=>{const e=document.createElement('div');e.className='edge';e.style.transform=t;dw.appendChild(e)};
- for(const sx of[-1,1])for(const sy of[-1,1]){
-  ed('translate3d(calc('+sx+'*'+C+'),calc('+sy+'*'+C+'),0) rotateZ('+Math.round(Math.atan2(sy,sx)*180/Math.PI)+'deg) rotateY(90deg)');
-  ed('translate3d(0,calc('+sx+'*'+C+'),calc('+sy+'*'+C+')) rotateX('+Math.round(Math.atan2(-sx,sy)*180/Math.PI)+'deg)');
-  ed('translate3d(calc('+sx+'*'+C+'),0,calc('+sy+'*'+C+')) rotateY('+Math.round(Math.atan2(sx,sy)*180/Math.PI)+'deg) rotateZ(90deg)');
+ const N=22,R=.2;
+ for(const ax of ['','rotateY(90deg) ','rotateX(90deg) '])for(let k=0;k<N;k++){
+  const z=-.5+(k+.5)/N,d=Math.max(0,Math.abs(z)-(.5-R)),q=Math.sqrt(Math.max(0,R*R-d*d)),ins=R-q,t=Math.min(1,d/R);
+  const c0=Math.round(236+19*t);
+  const e=document.createElement('div');e.className='slab';
+  e.style.cssText='inset:calc(var(--s)*'+ins.toFixed(4)+');border-radius:calc(var(--s)*'+q.toFixed(4)+');transform:'+ax+'translateZ(calc(var(--s)*'+z.toFixed(4)+'));background:rgb('+c0+','+c0+','+(c0-3)+')';
+  dw.appendChild(e);
  }
  for(const n of [1,6,2,5,3,4]){
   const f=document.createElement('div');f.className='face f'+n;
