@@ -21,11 +21,14 @@
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:6px}
   .dw{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
   .sh{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:22%;background:radial-gradient(circle at center,rgba(0,0,0,.75) 52%,rgba(0,0,0,0) 76%)}
-  .face{position:absolute;inset:0;border-radius:16%;background:linear-gradient(145deg,#fffdf6,#e3dac4);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11%;box-shadow:inset 0 0 calc(var(--s)*.18) rgba(90,60,20,.35);backface-visibility:hidden}
-  .face i{display:block;margin:14%;border-radius:50%}
-  .face i.p,.chip i.p{background:radial-gradient(circle at 35% 30%,#555,#0a0a0a);box-shadow:inset 0 1px 2px #000a}
-  .face i.p.one,.chip i.p.one{background:radial-gradient(circle at 35% 30%,#ff7a7a,#a40000)}
-  .face i.p.one{margin:6%}
+  .face{position:absolute;inset:0;border-radius:19%;background:radial-gradient(125% 125% at 28% 22%,#fffef9 0%,#f6eedb 42%,#ddd0b3 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%;backface-visibility:hidden;
+   box-shadow:inset 0 0 0 calc(var(--s)*.03) rgba(255,255,255,.7),inset 0 calc(var(--s)*.05) calc(var(--s)*.07) rgba(255,255,255,.9),inset 0 calc(var(--s)*-.07) calc(var(--s)*.12) rgba(125,92,40,.5),inset calc(var(--s)*-.04) 0 calc(var(--s)*.08) rgba(125,92,40,.25),0 0 0 1px rgba(110,80,35,.55)}
+  .face::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(60,35,10,.14) 100%)}
+  .face i{display:block;margin:15%;border-radius:50%}
+  .face i.p{background:radial-gradient(circle at 42% 36%,#4a4a4a 0%,#111 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.025) calc(var(--s)*.035) #000,0 calc(var(--s)*.014) 0 rgba(255,255,255,.95),0 0 0 calc(var(--s)*.012) rgba(70,50,20,.35)}
+  .face i.p.one{margin:4%;background:radial-gradient(circle at 40% 34%,#ff9a9a 0%,#d41414 45%,#7d0000 100%);box-shadow:inset 0 calc(var(--s)*.03) calc(var(--s)*.05) #4d0000,0 calc(var(--s)*.016) 0 rgba(255,255,255,.95),0 0 0 calc(var(--s)*.014) rgba(90,20,10,.4)}
+  .chip i.p{background:radial-gradient(circle at 35% 30%,#555,#0a0a0a);box-shadow:inset 0 1px 2px #000a}
+  .chip i.p.one{background:radial-gradient(circle at 35% 30%,#ff7a7a,#a40000)}
   .f1{transform:translateZ(calc(var(--s)/2))}
   .f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
   .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
