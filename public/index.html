@@ -399,6 +399,8 @@ function sfx(k){
 }
 function clearDice(){layer.classList.remove('fade');layer.innerHTML='';LD=[]}
 function sizeLayer(){const W=layer.clientWidth||700;layer.style.setProperty('--s',(W*DS)+'px');SZ=W*DS;return W}
+function pipsHTML(v){let h='';for(let k=1;k<=9;k++)h+='<i'+(PIPS[v].includes(k)?' class="p'+(v===1?' one':'')+'"':'')+'></i>';return h}
+function makeFlat(v){const r=document.createElement('div');r.className='dflat';r.innerHTML=pipsHTML(v);return r}
 function makeDie(){
  const dw=document.createElement('div');dw.className='dw';
  for(const n of [1,6,2,5,3,4]){const c=document.createElement('div');c.className='core c'+n;dw.appendChild(c)}
@@ -429,7 +431,7 @@ function animateDice(vals,p,owners){
  const W=sizeLayer(),H=layer.clientHeight||W*.657,S=W*DS,n=vals.length,lerp=(a,b,t)=>a+(b-a)*t;
  const DUR=1350,anims=[];
  vals.forEach((v,i)=>{
-  const el=makeDie(),sh=document.createElement('div');sh.className='sh';
+  const el=makeFlat(1+Math.floor(Math.random()*6)),sh=document.createElement('div');sh.className='sh';
   layer.appendChild(sh);layer.appendChild(el);
   const [fx,fy]=FACE[v];
   const ow=owners?owners[i]:p;
@@ -439,24 +441,17 @@ function animateDice(vals,p,owners){
   const rz=(Math.random()-.5)*36;
   const x0=(ow===0?-1:1)*W*(.30+Math.random()*.1),y0=(ow===0?1:-1)*H*(.36+Math.random()*.08);
   const ex=[0,1].map(()=>360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?-1:1));
-  const o={el,sh,v,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
+  const o={el,sh,v,dflat:el,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
   const K=[[0,0,1],[.35,.55,1.5],[.6,.85,1],[.78,.95,1.18],[.92,1,1],[1,1,1]];
-  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:tf(lerp(x0,x1,pt),lerp(y0,y1,pt),(sc-1)*S*3,rz+(1-f)*160,fx+ex[0]*(1-f),fy+ex[1]*(1-f),RX-20*(1-f),RY-16*(1-f))}));
+  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:'translate3d('+lerp(x0,x1,pt)+'px,'+lerp(y0,y1,pt)+'px,'+(SZ+(sc-1)*S*3)+'px) rotateZ('+(rz+(1-f)*ex[0]*1.5)+'deg)'}));
   const sf=K.map(([f,pt,sc],j)=>({offset:f,easing:fr[j].easing,transform:shf(lerp(x0,x1,pt)+S*.07+(sc-1)*S*.5,lerp(y0,y1,pt)+S*.09+(sc-1)*S*.9,sc),opacity:Math.min(1,.9/sc)}));
   const opt={duration:DUR,delay:i*110,fill:'backwards'};
+  {let c=0;const iv=setInterval(()=>{c++;if(c*85>DUR*.78+i*110){clearInterval(iv);el.innerHTML=pipsHTML(v);return}el.innerHTML=pipsHTML(1+Math.floor(Math.random()*6))},85)}
   anims.push(el.animate(fr,opt).finished.catch(()=>{}));
   sh.animate(sf,opt);
   [[.6,.5],[.78,.3],[.92,.2]].forEach(([f,vol])=>setTimeout(()=>clack(vol),i*110+DUR*f));
  });
- return Promise.all(anims).then(()=>{
-  const W2=sizeLayer();
-  LD.forEach(o=>{
-   const r=document.createElement('div');r.className='dflat';
-   let h='';for(let k=1;k<=9;k++)h+='<i'+(PIPS[o.v].includes(k)?' class="p'+(o.v===1?' one':'')+'"':'')+'></i>';
-   r.innerHTML=h;layer.insertBefore(r,o.el);o.el.remove();o.dflat=r;poseDie(o,W2);
-  });
-  return new Promise(r=>setTimeout(()=>{layer.classList.add('fade');r()},450));
- });
+ return Promise.all(anims).then(()=>new Promise(r=>setTimeout(()=>{layer.classList.add('fade');r()},450)));
 }
 $('snd').onclick=()=>{sound=!sound;audioInit();render()};
 
