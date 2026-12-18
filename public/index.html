@@ -17,26 +17,26 @@
   .bs.r{left:100%;top:0;bottom:0;width:30px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#7a4d2a,#24130a)}
   svg{width:100%;height:auto;display:block;border-radius:6px;touch-action:manipulation;box-shadow:0 18px 40px #000c,0 0 0 2px #1a0d05}
   #diceLayer{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;--s:60px}
-  #diceLayer.fade .face,#diceLayer.fade .core,#diceLayer.fade .edge,#diceLayer.fade .sh{opacity:0;transition:opacity .35s ease .4s}
+  #diceLayer.fade .face,#diceLayer.fade .dflat,#diceLayer.fade .core,#diceLayer.fade .edge,#diceLayer.fade .sh{opacity:0;transition:opacity .35s ease .4s}
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:6px}
   .dw{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
   .sh{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:22%;background:radial-gradient(circle at center,rgba(0,0,0,.75) 52%,rgba(0,0,0,0) 76%)}
-  .face{position:absolute;inset:20%;border-radius:16%;background:radial-gradient(125% 125% at 28% 22%,#ffffff 0%,#f6f6f3 45%,#dcdcd6 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5%;backface-visibility:hidden;
-   box-shadow:inset 0 calc(var(--s)*.03) calc(var(--s)*.05) rgba(255,255,255,.95),inset 0 calc(var(--s)*-.05) calc(var(--s)*.09) rgba(110,110,100,.35)}
+  .face{position:absolute;inset:22%;border-radius:20%;background:radial-gradient(125% 125% at 28% 22%,#ffffff 0%,#fbfbfa 50%,#e9e9e5 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5%;backface-visibility:hidden;
+   box-shadow:inset 0 calc(var(--s)*.03) calc(var(--s)*.05) rgba(255,255,255,.95),inset 0 calc(var(--s)*-.05) calc(var(--s)*.09) rgba(120,120,112,.25)}
   .face::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.07) 100%)}
   .face i{display:block;margin:12%;border-radius:50%}
   .face i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c 0%,#0a0a0a 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.02) calc(var(--s)*.03) #000,0 calc(var(--s)*.012) 0 rgba(255,255,255,.9)}
   .face i.p.one{margin:2%}
-  .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.6);height:calc(var(--s)*.283);margin:calc(var(--s)*-.1415) 0 0 calc(var(--s)*-.3);background:linear-gradient(180deg,#ffffff,#ececE8 55%,#d2d2cc);backface-visibility:hidden}
-  .core{position:absolute;inset:20%;background:linear-gradient(145deg,#f0f0ec,#d3d3cd)}
-  .c1{transform:translateZ(calc(var(--s)*.44))}
-  .c6{transform:rotateY(180deg) translateZ(calc(var(--s)*.44))}
-  .c2{transform:rotateY(90deg) translateZ(calc(var(--s)*.44))}
-  .c5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.44))}
-  .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.44))}
-  .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.44))}
-  .chip i.p{background:radial-gradient(circle at 35% 30%,#555,#0a0a0a);box-shadow:inset 0 1px 2px #000a}
-  .chip i.p.one{background:radial-gradient(circle at 35% 30%,#ff7a7a,#a40000)}
+  .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.56);height:calc(var(--s)*.311);margin:calc(var(--s)*-.1555) 0 0 calc(var(--s)*-.28);background:linear-gradient(180deg,#ffffff,#f3f3f0 55%,#dcdcd6);backface-visibility:hidden}
+  .core{position:absolute;inset:22%;background:linear-gradient(145deg,#f6f6f3,#dedeD9)}
+  .c1{transform:translateZ(calc(var(--s)*.43))}
+  .c6{transform:rotateY(180deg) translateZ(calc(var(--s)*.43))}
+  .c2{transform:rotateY(90deg) translateZ(calc(var(--s)*.43))}
+  .c5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.43))}
+  .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.43))}
+  .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.43))}
+  .chip i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c,#000);box-shadow:inset 0 1px 2px #000,0 1px 0 #fffc}
+  .chip i.p.one{background:radial-gradient(circle at 40% 34%,#3c3c3c,#000)}
   .edge{position:absolute;left:50%;top:50%;width:calc(var(--s)*.72);height:calc(var(--s)*.2);margin:calc(var(--s)*-.1) 0 0 calc(var(--s)*-.36);background:linear-gradient(180deg,#fbf4e2,#e4d8bb 55%,#cdbf9c);backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
   .core{position:absolute;inset:10%;background:linear-gradient(145deg,#e9dfc6,#c9bb98)}
   .c1{transform:translateZ(calc(var(--s)*.465))}
@@ -45,6 +45,10 @@
   .c5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.465))}
   .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.465))}
   .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.465))}
+  .dflat{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:21%;background:radial-gradient(125% 125% at 28% 22%,#fff 0%,#fbfbfa 50%,#e4e4df 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.11);box-sizing:border-box;box-shadow:0 calc(var(--s)*.05) calc(var(--s)*.09) rgba(0,0,0,.6),inset 0 calc(var(--s)*.03) calc(var(--s)*.04) #fff,inset 0 calc(var(--s)*-.05) calc(var(--s)*.08) rgba(120,120,110,.35)}
+  .dflat i{display:block;margin:12%;border-radius:50%}
+  .dflat i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c 0%,#0a0a0a 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.02) calc(var(--s)*.03) #000,0 calc(var(--s)*.012) 0 rgba(255,255,255,.9)}
+  .dflat i.p.one{margin:2%}
   .f1{transform:translateZ(calc(var(--s)/2))}
   .f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
   .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
@@ -61,7 +65,7 @@
   .pc b{display:block;font-size:15px}
   .pc small{font-size:12px;opacity:.8}
   #chips{display:flex;gap:8px;min-width:100px;min-height:50px;align-items:center;justify-content:center}
-  .chip{width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#fffdf6,#e3dac4);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;box-shadow:0 3px 8px #000a,inset 0 0 8px #a7812e66;animation:pop .35s}
+  .chip{width:46px;height:46px;border-radius:13px;background:radial-gradient(125% 125% at 28% 22%,#fff 0%,#fbfbfa 50%,#e6e6e1 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;box-shadow:0 3px 8px #000a,inset 0 2px 3px #fff,inset 0 -3px 6px #8884;animation:pop .35s}
   .chip i{display:block;margin:12%;border-radius:50%}
   .chip i.p.one{margin:4%}
   .chip.used{opacity:.22;filter:grayscale(1);transform:scale(.85)}
@@ -398,7 +402,7 @@ function sizeLayer(){const W=layer.clientWidth||700;layer.style.setProperty('--s
 function makeDie(){
  const dw=document.createElement('div');dw.className='dw';
  for(const n of [1,6,2,5,3,4]){const c=document.createElement('div');c.className='core c'+n;dw.appendChild(c)}
- const C='calc(var(--s)*.4)',ed=(t)=>{const e=document.createElement('div');e.className='edge';e.style.transform=t;dw.appendChild(e)};
+ const C='calc(var(--s)*.39)',ed=(t)=>{const e=document.createElement('div');e.className='edge';e.style.transform=t;dw.appendChild(e)};
  for(const sx of[-1,1])for(const sy of[-1,1]){
   ed('translate3d(calc('+sx+'*'+C+'),calc('+sy+'*'+C+'),0) rotateZ('+Math.round(Math.atan2(sy,sx)*180/Math.PI)+'deg) rotateY(90deg)');
   ed('translate3d(0,calc('+sx+'*'+C+'),calc('+sy+'*'+C+')) rotateX('+Math.round(Math.atan2(-sx,sy)*180/Math.PI)+'deg)');
@@ -415,7 +419,8 @@ const tf=(x,y,z,rz,fx,fy,tx,ty)=>'translate3d('+x+'px,'+y+'px,'+(z+SZ/2)+'px) ro
 const shf=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+(1/sc)+')';
 function poseDie(o,W){
  const S=W*DS,q=o.pose;
- o.el.style.transform=tf(q.x*W,q.y*W,0,q.rz,q.fx,q.fy,RX,RY);
+ if(o.dflat)o.dflat.style.transform='translate3d('+q.x*W+'px,'+q.y*W+'px,'+SZ+'px) rotateZ('+q.rz+'deg)';
+ else o.el.style.transform=tf(q.x*W,q.y*W,0,q.rz,q.fx,q.fy,RX,RY);
  o.sh.style.transform=shf(q.x*W+S*.07,q.y*W+S*.09,1);
 }
 addEventListener('resize',()=>{const W=sizeLayer();LD.forEach(o=>poseDie(o,W))});
@@ -434,7 +439,7 @@ function animateDice(vals,p,owners){
   const rz=(Math.random()-.5)*36;
   const x0=(ow===0?-1:1)*W*(.30+Math.random()*.1),y0=(ow===0?1:-1)*H*(.36+Math.random()*.08);
   const ex=[0,1].map(()=>360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?-1:1));
-  const o={el,sh,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
+  const o={el,sh,v,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
   const K=[[0,0,1],[.35,.55,1.5],[.6,.85,1],[.78,.95,1.18],[.92,1,1],[1,1,1]];
   const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:tf(lerp(x0,x1,pt),lerp(y0,y1,pt),(sc-1)*S*3,rz+(1-f)*160,fx+ex[0]*(1-f),fy+ex[1]*(1-f),RX-20*(1-f),RY-16*(1-f))}));
   const sf=K.map(([f,pt,sc],j)=>({offset:f,easing:fr[j].easing,transform:shf(lerp(x0,x1,pt)+S*.07+(sc-1)*S*.5,lerp(y0,y1,pt)+S*.09+(sc-1)*S*.9,sc),opacity:Math.min(1,.9/sc)}));
@@ -443,7 +448,15 @@ function animateDice(vals,p,owners){
   sh.animate(sf,opt);
   [[.6,.5],[.78,.3],[.92,.2]].forEach(([f,vol])=>setTimeout(()=>clack(vol),i*110+DUR*f));
  });
- return Promise.all(anims).then(()=>new Promise(r=>setTimeout(()=>{layer.classList.add('fade');r()},450)));
+ return Promise.all(anims).then(()=>{
+  const W2=sizeLayer();
+  LD.forEach(o=>{
+   const r=document.createElement('div');r.className='dflat';
+   let h='';for(let k=1;k<=9;k++)h+='<i'+(PIPS[o.v].includes(k)?' class="p'+(o.v===1?' one':'')+'"':'')+'></i>';
+   r.innerHTML=h;layer.insertBefore(r,o.el);o.el.remove();o.dflat=r;poseDie(o,W2);
+  });
+  return new Promise(r=>setTimeout(()=>{layer.classList.add('fade');r()},450));
+ });
 }
 $('snd').onclick=()=>{sound=!sound;audioInit();render()};
 
