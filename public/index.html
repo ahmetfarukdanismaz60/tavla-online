@@ -46,6 +46,9 @@
   .c3{transform:rotateX(90deg) translateZ(calc(var(--s)*.465))}
   .c4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.465))}
   .dflat{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:21%;background:radial-gradient(125% 125% at 28% 22%,#fff 0%,#fbfbfa 50%,#e4e4df 100%);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.11);box-sizing:border-box;box-shadow:0 calc(var(--s)*.05) calc(var(--s)*.09) rgba(0,0,0,.6),inset 0 calc(var(--s)*.03) calc(var(--s)*.04) #fff,inset 0 calc(var(--s)*-.05) calc(var(--s)*.08) rgba(120,120,110,.35)}
+  .dflat{transform-style:preserve-3d}
+  .dflat::before,.dflat::after{content:'';position:absolute;inset:0;border-radius:21%;background:linear-gradient(145deg,#eeeeea,#c9c9c2);transform:translateZ(calc(var(--s)*-.1))}
+  .dflat::after{transform:translateZ(calc(var(--s)*-.2));background:#bdbdb6}
   .dflat i{display:block;margin:12%;border-radius:50%}
   .dflat i.p{background:radial-gradient(circle at 40% 34%,#3c3c3c 0%,#0a0a0a 55%,#000 100%);box-shadow:inset 0 calc(var(--s)*.02) calc(var(--s)*.03) #000,0 calc(var(--s)*.012) 0 rgba(255,255,255,.9)}
   .dflat i.p.one{margin:2%}
@@ -443,7 +446,7 @@ function animateDice(vals,p,owners){
   const ex=[0,1].map(()=>360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?-1:1));
   const o={el,sh,v,dflat:el,pose:{x:x1/W,y:y1/W,rz,fx,fy}};LD.push(o);poseDie(o,W);
   const K=[[0,0,1],[.35,.55,1.5],[.6,.85,1],[.78,.95,1.18],[.92,1,1],[1,1,1]];
-  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:'translate3d('+lerp(x0,x1,pt)+'px,'+lerp(y0,y1,pt)+'px,'+(SZ+(sc-1)*S*3)+'px) rotateZ('+(rz+(1-f)*ex[0]*1.5)+'deg)'}));
+  const fr=K.map(([f,pt,sc],j)=>({offset:f,easing:j<2?'ease-out':'ease-in',transform:'translate3d('+lerp(x0,x1,pt)+'px,'+lerp(y0,y1,pt)+'px,'+(SZ+(sc-1)*S*3)+'px) rotateZ('+(rz+(1-f)*160)+'deg) rotateX('+(-20*(1-f))+'deg) rotateY('+(-16*(1-f))+'deg) rotateX('+(ex[0]*(1-f))+'deg) rotateY('+(ex[1]*(1-f))+'deg)'}));
   const sf=K.map(([f,pt,sc],j)=>({offset:f,easing:fr[j].easing,transform:shf(lerp(x0,x1,pt)+S*.07+(sc-1)*S*.5,lerp(y0,y1,pt)+S*.09+(sc-1)*S*.9,sc),opacity:Math.min(1,.9/sc)}));
   const opt={duration:DUR,delay:i*110,fill:'backwards'};
   {let c=0;const iv=setInterval(()=>{c++;if(c*85>DUR*.78+i*110){clearInterval(iv);el.innerHTML=pipsHTML(v);return}el.innerHTML=pipsHTML(1+Math.floor(Math.random()*6))},85)}
